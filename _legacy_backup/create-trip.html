@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan New Trip - GlobeTrotter</title>
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .city-results {
+            background: var(--bg-body);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .city-item {
+            padding: 0.75rem;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .city-item:hover {
+            background: var(--bg-glass);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">GlobeTrotter</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="create-trip.html" class="nav-link active">Plan Trip</a>
+                <a href="login.html" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="margin-top: 6rem;">
+        <div class="glass-panel form-container">
+            <div class="page-header">
+                <h2>Plan a New Journey</h2>
+                <p style="color: var(--text-muted)">Start by giving your trip a name and date.</p>
+            </div>
+
+            <form id="create-trip-form">
+                <div class="form-group">
+                    <label class="form-label">Trip Name</label>
+                    <input type="text" id="tripName" class="form-input" placeholder="e.g., Summer in Rome" required>
+                </div>
+
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label class="form-label">Start Date</label>
+                        <input type="date" id="startDate" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="form-label">End Date</label>
+                        <input type="date" id="endDate" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Budget (USD)</label>
+                    <input type="number" id="budget" class="form-input" placeholder="2000" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Main Destination (City)</label>
+                    <input type="text" id="destinationInput" class="form-input" placeholder="Type to search..."
+                        autocomplete="off">
+                    <div id="cityResults" class="city-results"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Trip</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/trips.js"></script>
+    <script>
+        const form = document.getElementById('create-trip-form');
+        const destInput = document.getElementById('destinationInput');
+        const resultsBox = document.getElementById('cityResults');
+        let selectedCity = 'Unknown Destination';
+
+        // Mock City Search
+        destInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            if (val.length < 2) {
+                resultsBox.style.display = 'none';
+                return;
+            }
+
+            // Mock Data
+            const cities = ['New York', 'Paris', 'London', 'Tokyo', 'Rome', 'Barcelona', 'Dubai', 'Singapore'];
+            const matches = cities.filter(c => c.toLowerCase().includes(val));
+
+            if (matches.length > 0) {
+                resultsBox.innerHTML = matches.map(c => `<div class="city-item">${c}</div>`).join('');
+                resultsBox.style.display = 'block';
+            } else {
+                resultsBox.style.display = 'none';
+            }
+        });
+
+        resultsBox.addEventListener('click', (e) => {
+            if (e.target.classList.contains('city-item')) {
+                destInput.value = e.target.textContent;
+                selectedCity = e.target.textContent;
+                resultsBox.style.display = 'none';
+            }
+        });
+
+        // Form Submit
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('tripName').value;
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+            const budget = document.getElementById('budget').value;
+
+            const newTrip = {
+                id: Date.now().toString(),
+                name,
+                dates: `${start} - ${end}`,
+                budget: Number(budget),
+                image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&auto=format&fit=crop&q=60', // Default placeholder
+                cities: [selectedCity || destInput.value]
+            };
+
+            TripManager.saveTrip(newTrip);
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>

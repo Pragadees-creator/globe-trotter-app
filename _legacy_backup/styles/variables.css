@@ -1,0 +1,34 @@
+:root {
+  /* Brand Colors */
+  --primary-color: #2563eb;       /* Royal Blue */
+  --primary-hover: #1d4ed8;
+  --accent-color: #06b6d4;        /* Cyan */
+  --accent-glow: rgba(6, 182, 212, 0.4);
+
+  /* Backgrounds */
+  --bg-body: #0f172a;             /* Slate 900 */
+  --bg-card: rgba(30, 41, 59, 0.7); /* Slate 800 with opacity */
+  --bg-glass: rgba(255, 255, 255, 0.05);
+
+  /* Text Colors */
+  --text-main: #f8fafc;           /* Slate 50 */
+  --text-muted: #94a3b8;          /* Slate 400 */
+  --text-highlight: #38bdf8;      /* Sky 400 */
+
+  /* Borders & Effects */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --glass-blur: blur(12px);
+
+  /* Typography */
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+/* Light Theme Variables (Optional Toggle) */
+body.light-mode {
+  --bg-body: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-subtle: rgba(0, 0, 0, 0.1);
+}

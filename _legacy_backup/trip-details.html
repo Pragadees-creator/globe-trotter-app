@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Details - GlobeTrotter</title>
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <style>
+        .trip-header {
+            position: relative;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .trip-header-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, #0f172a);
+            padding: 2rem 0;
+        }
+
+        .header-content h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .itinerary-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .day-card {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 0.5rem;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0.5rem;
+        }
+
+        .time-badge {
+            background: var(--bg-glass);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.85rem;
+            color: var(--text-highlight);
+            height: fit-content;
+        }
+
+        .budget-card {
+            position: sticky;
+            top: 6rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">GlobeTrotter</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="create-trip.html" class="nav-link">Plan Trip</a>
+                <a href="login.html" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="tripHeader" class="trip-header">
+        <div class="trip-header-overlay">
+            <div class="container header-content">
+                <h1 id="tripTitle">Loading...</h1>
+                <div style="display: flex; gap: 2rem; color: var(--text-muted);">
+                    <span id="tripDates">...</span>
+                    <span id="tripBudget">...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container itinerary-grid">
+        <!-- Left: Itinerary -->
+        <section>
+            <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <h2>Itinerary</h2>
+                <button class="btn btn-outline" onclick="alert('Demo: Add Activity Modal')">+ Add Activity</button>
+            </div>
+
+            <div id="itineraryContent">
+                <!-- Mock Day 1 -->
+                <div class="glass-panel day-card">
+                    <div class="day-header">
+                        <h3>Day 1: Arrival</h3>
+                        <span style="color: var(--text-muted)">Fri, 12 Aug</span>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="time-badge">10:00 AM</span>
+                        <div>
+                            <h4>Check-in at Hotel</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Grand Plaza Hotel</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="time-badge">01:00 PM</span>
+                        <div>
+                            <h4>Lunch at Local Spot</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Estimated Cost: $50</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mock Day 2 -->
+                <div class="glass-panel day-card">
+                    <div class="day-header">
+                        <h3>Day 2: Exploration</h3>
+                        <span style="color: var(--text-muted)">Sat, 13 Aug</span>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="time-badge">09:00 AM</span>
+                        <div>
+                            <h4>City Sightseeing Tour</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Bus Pickup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: Budget & Summary -->
+        <aside>
+            <div class="glass-panel budget-card" style="padding: 1.5rem;">
+                <h3 style="margin-bottom: 1rem;">Budget Overview</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Total Budget</span>
+                    <span id="sidebarTotal">...</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <span>Spent</span>
+                    <span style="color: var(--text-highlight)">$0.00</span>
+                </div>
+
+                <div
+                    style="height: 10px; background: #334155; border-radius: 5px; overflow: hidden; margin-bottom: 1.5rem;">
+                    <div style="width: 0%; height: 100%; background: var(--text-highlight);"></div>
+                </div>
+
+                <h4 style="margin-bottom: 0.5rem;">Cities</h4>
+                <ul id="cityList" style="color: var(--text-muted); font-size: 0.9rem;">
+                    <!-- Cities -->
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/trips.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const trip = TripManager.getTripById(id);
+
+            if (!trip) {
+                document.querySelector('main').innerHTML = `
+                    <div class="empty-state">
+                        <h2>Trip Not Found</h2>
+                        <a href="index.html" class="btn btn-primary">Back to Dashboard</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Bind Data
+            document.getElementById('tripTitle').textContent = trip.name;
+            document.getElementById('tripDates').textContent = '📅 ' + trip.dates;
+            document.getElementById('tripBudget').textContent = '💰 ' + formatCurrency(trip.budget);
+            document.getElementById('sidebarTotal').textContent = formatCurrency(trip.budget);
+
+            // Header Image
+            document.getElementById('tripHeader').style.backgroundImage = `url('${trip.image}')`;
+
+            // City List
+            const cityList = document.getElementById('cityList');
+            trip.cities.forEach(city => {
+                const li = document.createElement('li');
+                li.textContent = `📍 ${city}`;
+                li.style.marginBottom = '0.25rem';
+                cityList.appendChild(li);
+            });
+        });
+    </script>
+</body>
+
+</html>

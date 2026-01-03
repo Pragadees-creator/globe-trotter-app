@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobeTrotter - Dashboard</title>
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <style>
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #f8fafc, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-muted);
+        }
+
+        .trips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">GlobeTrotter</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Dashboard</a>
+                <a href="create-trip.html" class="nav-link">Plan Trip</a>
+                <a href="login.html" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="margin-top: 6rem;">
+        <section class="hero">
+            <h1>Ready for your next adventure?</h1>
+            <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem;">
+                Plan, organize, and track your journeys with ease.
+            </p>
+            <a href="create-trip.html" class="btn btn-primary">
+                + Plan New Trip
+            </a>
+        </section>
+
+        <section>
+            <div style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 1rem;">
+                <h2 style="font-size: 1.5rem;">Your Trips</h2>
+            </div>
+            
+            <div id="trips-container" class="trips-grid">
+                <!-- Trips will be injected here by JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/trips.js"></script>
+    <script>
+        // Init Dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            TripManager.renderTrips('trips-container');
+        });
+    </script>
+</body>
+</html>
